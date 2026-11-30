@@ -1,7 +1,8 @@
+using System;
 using System.Collections.Generic;
 using Godot;
 
-public partial class UnreliableManager{
+public static class UnreliableManager{
 	//For simulating the Unreliable ordered manually as the SteamMultiplayerPeer options both don't support it
 	//this should on the bright side use less bandwidth as each update/sequence value is only 2 bytes
 	private static Dictionary<UnreliableChannel,ushort> transferChannelLastUpdate = GetResetTransferChannelLastUpdate();
@@ -15,6 +16,14 @@ public partial class UnreliableManager{
 	}
 	public static void ResetTransferChannelLastUpdate(){
 		transferChannelLastUpdate = GetResetTransferChannelLastUpdate();
+	}
+	///<summary>Returns the ushort update value from the last 2 bytes of the array</summary>
+	public static ushort GetUpdateFromArray(byte[] data){
+		return BitConverter.ToUInt16(data, data.Length-2);
+	}
+	///<summary>Checks the last 2 bytes of the array to see if the ushort update value is a newer RPC or not</summary>
+	public static bool IsNewerRpc(UnreliableChannel transferChannel, byte[] data){
+		return IsNewerRpc(transferChannel, GetUpdateFromArray(data));
 	}
 	public static bool IsNewerRpc(UnreliableChannel transferChannel, ushort sentUpdate){
 		ushort diff = (ushort)(sentUpdate - transferChannelLastUpdate[transferChannel]);
@@ -63,6 +72,10 @@ public partial class UnreliableManager{
 	}
 	public static void ResetHostClientChannelLastUpdate(){
 		hostClientChannels = GetResetHostClientChannelLastUpdate();
+	}
+	///<summary>Checks the last 2 bytes of the array to see if the ushort update value is a newer RPC or not</summary>
+	public static bool IsNewerRpc(ClientUnreliableChannel transferChannel, int senderUUID, byte[] data){
+		return IsNewerRpc(transferChannel, senderUUID, GetUpdateFromArray(data));
 	}
 	public static bool IsNewerRpc(ClientUnreliableChannel transferChannel, int senderUUID, ushort sentUpdate){
 		ushort diff = (ushort)(sentUpdate - hostClientChannels[senderUUID][transferChannel]);

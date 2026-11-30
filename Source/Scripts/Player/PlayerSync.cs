@@ -146,8 +146,7 @@ public partial class PlayerSync : Node{
     //Sync Variable Functions
 	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
 	private void SyncPhysicsData(byte[] physics){
-		ushort update = BitConverter.ToUInt16(physics, physics.Length-2);
-		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.PlayerPhysics, update)){
+		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.PlayerPhysics, physics)){
 			if(Game.Players.Length > 0){
 				int trueLength = (physics.Length-2)/20;
 				int yPosOffset = trueLength * 4;
@@ -182,8 +181,7 @@ public partial class PlayerSync : Node{
 	//CanLaunch is last byte in array each bit of said byte is the bool value starting from most sig to least sig bit
 	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)] //Ordered, TransferChannel = (int)Online.TransferChannelEnum.PlayerArrow)]
 	private void SyncArrows(byte[] chargeScales_canLaunches){
-		ushort update = BitConverter.ToUInt16(chargeScales_canLaunches, chargeScales_canLaunches.Length-2);
-		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.PlayerArrow,update)){
+		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.PlayerArrow,chargeScales_canLaunches)){
 			if(Game.Players.Length > 0){
 				//Convert final byte in array to bool array of canLaunches
 				bool[] canLaunches = new bool[8];
@@ -205,8 +203,7 @@ public partial class PlayerSync : Node{
 
 	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
 	private void SyncInputVectors(byte[] angles){
-		ushort update = BitConverter.ToUInt16(angles, angles.Length-2);
-		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.PlayerDirection,update)){
+		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.PlayerDirection,angles)){
 			if(!Online.IsHost() && Game.Players.Length > 0){
 				for(int i = 0; i < angles.Length-2; i++){
 					Player player = Game.Players[i];
@@ -228,9 +225,8 @@ public partial class PlayerSync : Node{
 	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
 	private void SyncChargeScale(byte[] arrowData){ // 3-5 Byte Array: First byte is charge scalenext (0, 1 or 2) bytes are angle and last two are update
 		int id = Online.GetRpcSender();
-		ushort update = BitConverter.ToUInt16(arrowData, arrowData.Length-2);
 		if(Online.IsHost()){
-			if(UnreliableManager.IsNewerRpc(UnreliableManager.ClientUnreliableChannel.PlayerArrow,id,update)){
+			if(UnreliableManager.IsNewerRpc(UnreliableManager.ClientUnreliableChannel.PlayerArrow,id,arrowData)){
 				for(int i = 0; i < Game.PlayerDatas.Count; i++){
 					if(Game.PlayerDatas[i].UUID == id){
 						Player player = Game.Players[i];
@@ -252,7 +248,7 @@ public partial class PlayerSync : Node{
 								player.InputVector = player.RawInputVector.Normalized();
 								break;
 							default:
-								GD.PrintErr(Game.PlayerDatas[i].Username + "Sent invalid arrow packet. Size: " + arrowData.Length);
+								GD.PrintErr(Game.PlayerDatas[i].Username + "Sent invalid player charge scale RPC. Size: " + arrowData.Length);
 								break;
 						}
 						break;

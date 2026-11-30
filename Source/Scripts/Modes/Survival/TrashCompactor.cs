@@ -170,8 +170,7 @@ public partial class TrashCompactor : Node2D{
 
     [Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]//Ordered, TransferChannel = (int)Online.TransferChannelEnum.TrashPosition
 	private void SyncPosition(byte[] trashData){ //Convert to one byte arraybyte[] trashIds,Vector2[] positions,Vector2[] velocities
-        ushort update = BitConverter.ToUInt16(trashData, trashData.Length-2);
-        if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.TrashPosition,update)){
+        if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.TrashPosition,trashData)){
             int trueLength = (trashData.Length-2) / 17;
             int xPosOffset = trueLength; // X positions follow IDs.
             int yPosOffset = xPosOffset + (trueLength * 4); // Y positions follow X positions.
@@ -204,8 +203,7 @@ public partial class TrashCompactor : Node2D{
 
 	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]//Ordered, TransferChannel = (int)Online.TransferChannelEnum.TrashRotation
 	private void SyncRotation(byte[] trashData){
-        ushort update = BitConverter.ToUInt16(trashData, trashData.Length-2);
-        if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.TrashRotation,update)){
+        if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.TrashRotation,trashData)){
             int trueLength = (trashData.Length-2) / 9;
             int rotationOffset = trueLength; // Rotations follow IDs.
             int angularVelOffset = rotationOffset + (trueLength * 4);

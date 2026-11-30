@@ -32,8 +32,7 @@ public partial class ItemSynchronizer : Node{
 
     [Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
     private void SyncBoxes(byte[] boxData){
-        ushort update = BitConverter.ToUInt16(boxData, boxData.Length-2);
-        if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.SpawnedBoxes,update)){
+        if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.SpawnedBoxes,boxData)){
             int offset = 0;
             while(offset < boxData.Length-2){
                 try{
@@ -102,8 +101,7 @@ public partial class ItemSynchronizer : Node{
 
 	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]//Ordered, TransferChannel = (int)Online.TransferChannelEnum.SpawnedItems
     private void SyncBalls(byte[] ballData){
-        ushort update = BitConverter.ToUInt16(ballData, ballData.Length-2);
-		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.SpawnedItems,update)){
+		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.SpawnedItems,ballData)){
             int offset = 0;
             while(offset < ballData.Length-2){
                 try{

@@ -3,7 +3,7 @@ using System;
 
 public partial class VideoMenu : VerticalMenu, ILeftRightSelections{
     private Label resolutionText, fpsText, vsyncText, fullscreenText;
-    public static readonly short[] RESOLUTIONS = {360,486,720,1080,1440,2160,2880,4320};
+    public static readonly int[] RESOLUTIONS = {360,486,720,1080,1440,2160,2880,4320};
     
     private static byte resolutionIndex = 0;
     private static int fpsCap = 0; //0 is Unlimited

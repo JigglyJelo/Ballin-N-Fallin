@@ -60,8 +60,7 @@ public partial class SportBall : Node{
 
 	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
 	private void SyncBall(byte[] ballData){
-		ushort update = BitConverter.ToUInt16(ballData, ballData.Length-2);
-		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.SportBall,update)){
+		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.SportBall,ballData)){
 			float xPos = BitConverter.ToSingle(ballData, 0);
 			float yPos = BitConverter.ToSingle(ballData, 4);
 			Vector2 position = new Vector2(xPos,yPos);
@@ -75,8 +74,7 @@ public partial class SportBall : Node{
 
 	[Rpc(MultiplayerApi.RpcMode.Authority, CallLocal = false, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
 	private void SyncVelocity(byte[] velocityData){
-		ushort update = BitConverter.ToUInt16(velocityData, velocityData.Length-2);
-		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.SportBall,update)){
+		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.SportBall,velocityData)){
 			float xVel = BitConverter.ToSingle(velocityData, 0);
 			float yVel = BitConverter.ToSingle(velocityData, 4);
 			Vector2 velocity = new Vector2(xVel,yVel);

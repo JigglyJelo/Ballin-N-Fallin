@@ -143,8 +143,7 @@ public partial class PayloadTower : Node2D{
 
 	[Rpc(MultiplayerApi.RpcMode.Authority,CallLocal = false,TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
 	public void SyncDistance(byte[] distanceData){ //First four bytes distance as float last 2 ushort update
-		ushort update = BitConverter.ToUInt16(distanceData, distanceData.Length-2);
-		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.Payload,update)){
+		if(UnreliableManager.IsNewerRpc(UnreliableManager.UnreliableChannel.Payload,distanceData)){
 			Distance = BitConverter.ToSingle(distanceData,0);
 			DistanceChecks();
 		}
