@@ -39,13 +39,18 @@ public partial class DynamicCamera : Camera2D{
 	}
 
 	public override void _Process(double delta){
-		if(Game.CurrentScene == Game.SceneType.Game){
-			CameraMovements((float)delta);
-		}else if(Game.CurrentScene == Game.SceneType.Menu){
-			MenuScene.SetCamera();
-			GlobalPosition = Vector2.Zero;
-		}else{
-			GlobalPosition = Vector2.Zero;
+		switch(Game.CurrentScene){
+			case Game.SceneType.Game:
+				CameraMovements((float)delta);
+				break;
+			case Game.SceneType.Menu:
+				MenuScene.SetCamera();
+				GlobalPosition = Vector2.Zero;
+				break;
+			default:
+				GlobalPosition = Vector2.Zero;
+				break;
+
 		}
 	}
 

@@ -20,7 +20,6 @@ public partial class Game : Node{
     public static List<PlayerData> PlayerDatas = new List<PlayerData>();
     public static List<PlayerData> SpectatorDatas = new List<PlayerData>();
     public static List<PlayerData> DisconnectedDatas = new List<PlayerData>();
-    //Saves each Player's Controller Id 1-8
     public readonly static Dictionary<string, Color> Colors = new Dictionary<string, Color>{
     	{"Orange", Color.Color8(255,74,0)},
     	{"Lime", Color.Color8(0,255,59)},

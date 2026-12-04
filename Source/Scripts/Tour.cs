@@ -1,16 +1,16 @@
 using System.Collections.Generic;
 
-public class Tour{
-	public static bool IsTour = true;
-	public static TourSettings CurrentTour = new TourSettings();
-	//Saves each Controller's Player Score
-	public static int[] PlayerScores = new int[Game.MAX_PLAYERS];
+public static class Tour{
+    public static bool IsTour = true;
+    public static TourSettings CurrentTour = new TourSettings();
+    //Saves each Controller's Player Score
+    public static int[] PlayerScores = new int[Game.MAX_PLAYERS];
 	public static Dictionary<Mode.GameMode,bool> EnabledGameModes = new Dictionary<Mode.GameMode, bool>{
         {Mode.GameMode.Race,true}, {Mode.GameMode.Domination,true}, {Mode.GameMode.BallinToTheBank,true},{Mode.GameMode.Deathmatch,true},{Mode.GameMode.Survival,true},
         {Mode.GameMode.TargetTest,true},{Mode.GameMode.Miscellaneous,false},{Mode.GameMode.KingOfTheHill,true},{Mode.GameMode.CrownTheKing,true},{Mode.GameMode.HotPotato,true},
         {Mode.GameMode.Golf,true},{Mode.GameMode.Soccer,true},{Mode.GameMode.Volleyball,true},{Mode.GameMode.Payload,true},{Mode.GameMode.BombBall,true},
     };
-	private static List<Mode.GameMode> modes;
+    private static List<Mode.GameMode> modes;
 
 	public static void GenerateModesList(){
         foreach(KeyValuePair<Mode.GameMode,bool> modeToggle in EnabledGameModes){
