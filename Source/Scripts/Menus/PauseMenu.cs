@@ -64,7 +64,7 @@ public partial class PauseMenu : VerticalMenu{
 		InputChecks(delta,inputId);
 		//Toggle Vibration
 		for(int i = 0; i < Game.TotalPlayers; i++){
-			if(Input.IsActionJustReleased("Y" + (i+1))){
+			if(Input.IsActionJustReleased(Controls.INFO_ACTION + (i+1))){
 				Game.PlayerDatas[i].VibrationEnabled = !Game.PlayerDatas[i].VibrationEnabled;
             	if(Game.PlayerDatas[i].VibrationEnabled) Input.StartJoyVibration(i,1,1,0.25f);
         	}
@@ -117,9 +117,9 @@ public partial class PauseMenu : VerticalMenu{
 					if(globalMousePosition.X > banButton.GlobalPosition.X && globalMousePosition.X < banButton.GlobalPosition.X + 128){
 						banButton.SelfModulate = new Color(0.8f,0,0);
 						//Click button
-						if(Input.IsActionJustReleased("Charge N Launch Mouse")){
+						if(Input.IsActionJustReleased("LaunchAction Mouse")){
 							Online.BanPlayer(playerTexts[i].UUID);
-						}else if(Input.IsActionJustReleased("Slam Mouse")){
+						}else if(Input.IsActionJustReleased("SlamAction Mouse")){
 							Online.KickPlayer(playerTexts[i].UUID);
 						}
 					}else{

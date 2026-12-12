@@ -24,7 +24,7 @@ public partial class MainMenu : VerticalMenu{
 		//Load Credits Menu
 		if(IsMouseOverLabel(copyrightText)){
 			Cursor.CursorThisFrame = Input.CursorShape.PointingHand;
-			if(Input.IsActionJustReleased("Charge N Launch Mouse")){
+			if(Input.IsActionJustReleased("LaunchAction Mouse")){
 				MenuScene.LoadMenu("Credits/CreditsMenu");
 				SFX.Play("Confirm");
 			}

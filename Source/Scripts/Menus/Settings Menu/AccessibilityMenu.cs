@@ -20,7 +20,7 @@ public partial class AccessibilityMenu : VerticalMenu{
 	public override void _Process(double delta){
 		base._Process(delta);
 		for(int i = 0; i < Game.MAX_PLAYERS; i++){
-			if(Input.IsActionJustReleased("Y"+i)){
+			if(Input.IsActionJustReleased($"{Controls.INFO_ACTION}{i}")){
 				SetToDefaultSettings();
 			}
 		}

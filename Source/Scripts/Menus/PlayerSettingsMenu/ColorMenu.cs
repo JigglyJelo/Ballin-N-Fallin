@@ -78,13 +78,13 @@ public partial class ColorMenu : Menu2D{
 							parent.SetPlayerColor(Game.Colors[colorButton.Name]);
 						}
 						
-						if(Input.IsActionJustReleased("Charge N Launch Mouse") && firstClickTimer > FIRST_CLICK_TIMEOUT){
+						if(Input.IsActionJustReleased("LaunchAction Mouse") && firstClickTimer > FIRST_CLICK_TIMEOUT){
 							MenuChoose(0); 
 						}
 					}
 				}
 			}
-			if(Input.IsActionJustReleased("Slam Mouse")) MenuBack();
+			if(Input.IsActionJustReleased("SlamAction Mouse")) MenuBack();
 		}
 	}
 

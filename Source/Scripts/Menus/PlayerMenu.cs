@@ -33,13 +33,14 @@ public partial class PlayerMenu : Node2D{
 	public override void _Process(double delta){
 		if(Game.TotalPlayers > 0 && !Game.UsingMouse()){
 			for(int i = 0; i < Game.TotalPlayers; i++){
-				if(Input.IsActionJustReleased("Start" + (int)Game.PlayerDatas[i].InputDevice)) MenuStart();
+				int inputId = (int)Game.PlayerDatas[i].InputDevice;
+				if(Input.IsActionJustReleased(Controls.START_ACTION + inputId)) MenuStart();
 				//Get to Vs Menu in 1 Player for testing
-				if(Input.IsActionJustReleased("Item" + (int)Game.PlayerDatas[i].InputDevice)){
+				if(Input.IsActionJustReleased($"{Controls.ITEM_ACTION}{inputId}")){
 					MenuScene.LoadMenu("VsMenu");
 				}
 			}
-		}else if(Game.TotalPlayers == 1 && Game.UsingMouse() && Input.IsActionJustReleased("Start Keyboard")){
+		}else if(Game.TotalPlayers == 1 && Game.UsingMouse() && Input.IsActionJustReleased("StartAction Keyboard")){
 			MenuStart();
 		}
 
@@ -50,7 +51,7 @@ public partial class PlayerMenu : Node2D{
 		if(xDist < xSize && yDist < ySize && PlayerSettingsMenu.ReadyPlayers == 1){
 			Cursor.CursorThisFrame = Input.CursorShape.PointingHand;
 			topText.SelfModulate = new Color(0,1,0);
-			if(Game.UsingMouse() && Input.IsActionJustReleased("Charge N Launch Mouse")){
+			if(Game.UsingMouse() && Input.IsActionJustReleased("LaunchAction Mouse")){
 				MenuStart();
 			}
 		}else{
@@ -61,7 +62,7 @@ public partial class PlayerMenu : Node2D{
 			Cursor.CursorThisFrame = Input.CursorShape.PointingHand;
 			backButtonText.SelfModulate = new Color(0,1,0);
 			backPolygon.Color = backButtonText.SelfModulate;
-			if(Game.UsingMouse() && Input.IsActionJustReleased("Charge N Launch Mouse")){
+			if(Game.UsingMouse() && Input.IsActionJustReleased("LaunchAction Mouse")){
 				MenuBack();
 			}
 		}else{
@@ -84,7 +85,7 @@ public partial class PlayerMenu : Node2D{
 			else topText.Text = "Ready: Press Start!";
 		}
 		//Join Mouse
-		if(Game.TotalPlayers == 0 && Input.IsActionJustPressed("Charge N Launch Mouse")){
+		if(Game.TotalPlayers == 0 && Input.IsActionJustPressed("LaunchAction Mouse")){
 			SFX.Play("PlayerEnter");
 			Game.TotalPlayers++;
 			PlayerSettingsMenu newMenu = PLAYER_SETTINGS_MENU_SCENE.Instantiate<PlayerSettingsMenu>();
@@ -97,7 +98,7 @@ public partial class PlayerMenu : Node2D{
 		}
 		//Join Controllers
 		for(int i = 0; i < Game.MAX_PLAYERS; i++){
-			if(Input.IsActionJustReleased("Charge N Launch" + i) && !Game.PlayerDatas.Any(player => (int)player.InputDevice == i)){
+			if(Input.IsActionJustReleased(Controls.LAUNCH_ACTION + i) && !Game.PlayerDatas.Any(player => (int)player.InputDevice == i)){
 				SFX.Play("PlayerEnter");
 				Game.TotalPlayers++;
 				//Game.InputIds.Add((byte)i);
@@ -113,7 +114,7 @@ public partial class PlayerMenu : Node2D{
 
 		if(PlayerSettingsMenu.JoinedPlayers == 0){
 			for(int i = 0; i < Game.MAX_PLAYERS; i++){
-				if(Input.IsActionJustReleased("B" + i)){
+				if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{i}")){
 					MenuBack();
 					break; //Needed cause Godot is hjjjhgffn;lgk and makes it so pressing Esc counts as B for every player even though there is not a single input event mapped to Esc anywhere in the entire project
 				}

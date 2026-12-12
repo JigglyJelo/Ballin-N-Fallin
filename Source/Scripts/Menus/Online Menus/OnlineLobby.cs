@@ -94,12 +94,12 @@ public partial class OnlineLobby : Node{
                     banButton.Visible = true;
                     if(globalMousePosition.X > banButton.GlobalPosition.X && globalMousePosition.X < banButton.GlobalPosition.X + 128){
                         banButton.SelfModulate = new Color(0.8f,0,0);
-                        if(Input.IsActionJustReleased("Charge N Launch Mouse")){
+                        if(Input.IsActionJustReleased("LaunchAction Mouse")){
                             int banUUID = Game.PlayerDatas[i].UUID;
                             GD.Print("Banned " + Game.PlayerDatas[i].Username);
                             Online.BanPlayer(banUUID);
                             Rpc(nameof(UpdatePlayerTexts));
-                        }else if(Input.IsActionJustReleased("Slam Mouse")){
+                        }else if(Input.IsActionJustReleased("SlamAction Mouse")){
                             int kickUUID = Game.PlayerDatas[i].UUID;
                             GD.Print("Kicked " + Game.PlayerDatas[i].Username);
                             Online.KickPlayer(kickUUID);

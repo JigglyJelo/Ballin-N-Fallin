@@ -6,7 +6,7 @@ public partial class MenuBackButton : Label{
 	public override void _Process(double delta){
 		if(hovered && Visible){
 			Cursor.CursorThisFrame = Input.CursorShape.PointingHand;
-			if(Input.IsActionJustReleased("Charge N Launch Mouse")){
+			if(Input.IsActionJustReleased("LaunchAction Mouse")){
 				Node current = GetParent();
 				while(current != null){
 					if(current is Menu menu){

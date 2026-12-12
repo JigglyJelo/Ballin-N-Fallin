@@ -19,8 +19,8 @@ public abstract partial class RectangularMenu : Menu{
 				case InputDirection.Left: MenuLeft(); break;
 			}
 		}
-		if(Input.IsActionJustReleased("Charge N Launch" + id)) MenuChoose(Selection);
-		else if(Input.IsActionJustReleased("B" + id)) MenuBack();
+		if(Input.IsActionJustReleased($"{Controls.LAUNCH_ACTION}{id}")) MenuChoose(Selection);
+		else if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{id}")) MenuBack();
 	}
 
 	protected override void InputChecks(double delta){
@@ -36,8 +36,8 @@ public abstract partial class RectangularMenu : Menu{
 					case InputDirection.Right: MenuRight(); break;
 					case InputDirection.Left: MenuLeft(); break;
 				}
-				if(Input.IsActionJustReleased("Charge N Launch" + i)) MenuChoose(Selection);
-				else if(Input.IsActionJustReleased("B" + i)) MenuBack();
+				if(Input.IsActionJustReleased($"{Controls.LAUNCH_ACTION}{i}")) MenuChoose(Selection);
+				else if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{i}")) MenuBack();
 			}
 		}else{
 			joystickTimer += fDelta;

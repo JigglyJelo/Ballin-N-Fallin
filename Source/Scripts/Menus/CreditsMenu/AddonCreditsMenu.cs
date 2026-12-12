@@ -25,7 +25,7 @@ public partial class AddonCreditsMenu : VerticalMenu{
 	public override void _Process(double delta){
 		if(displayingSubCredits){
 			for(int i = 0; i < Game.MAX_PLAYERS; i++){
-				if(Input.IsActionJustReleased("B" + i)){
+				if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{i}")){
 					MenuBack();
 					return;
 				}

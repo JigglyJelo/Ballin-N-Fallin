@@ -112,7 +112,7 @@ public partial class Player : Node2D{
 				if(!Finished){
 					PlayerInput.DoPlayerInputs(fDelta);
 				}else{
-					if(Input.IsActionJustPressed("Start" + PlayerData.InputDevice) || (Game.UsingMouse() && Input.IsActionPressed("Pause Keyboard"))){
+					if(Input.IsActionJustPressed(Controls.START_ACTION + PlayerData.InputDevice) || (Game.UsingMouse() && Input.IsActionPressed("Pause Keyboard"))){
 						PauseMenu.Pauser = Id;
 						Mode.ModeNode.AddChild(GD.Load<PackedScene>("res://Source/Scenes/Menus/PauseMenu.tscn").Instantiate());
 					}

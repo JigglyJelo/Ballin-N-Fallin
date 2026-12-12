@@ -51,7 +51,7 @@ public partial class MouseMenu : Polygon2D{
 				}
 			}
 		}
-		if(Input.IsActionJustReleased("Charge N Launch Mouse")){
+		if(Input.IsActionJustReleased("LaunchAction Mouse")){
 			MenuChoose(selection);
 		}
 		Aim();

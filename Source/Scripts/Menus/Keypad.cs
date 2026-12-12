@@ -55,7 +55,7 @@ public partial class Keypad : Menu2D{
 
         InputChecks(delta, InputId);
 
-        if(Input.IsActionJustReleased("Y" + InputId)){
+        if(Input.IsActionJustReleased($"{Controls.INFO_ACTION}{InputId}")){
             ToggleCase();
         }
 

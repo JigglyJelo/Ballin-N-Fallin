@@ -64,7 +64,7 @@ public partial class PlayerSettingsMenu : Node2D{
 		if(!Game.UsingMouse() && InputId != (int)PlayerData.PlayerInputDevice.Mouse){
 			if(profileMenu.IsKeypadOpen || profileMenu.InControlsMenu) return;
 
-			if((Game.PlayerDatas.Count >= Id || Online.IsOnline) && Input.IsActionJustReleased("Y" + InputId)){
+			if((Game.PlayerDatas.Count >= Id || Online.IsOnline) && Input.IsActionJustReleased($"{Controls.INFO_ACTION}{InputId}")){
 				if(inProfileMenu){
 					profileMenu.OpenControlsMenu();
 				}else{

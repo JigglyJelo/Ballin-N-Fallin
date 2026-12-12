@@ -41,8 +41,8 @@ public abstract partial class VerticalMenu : Menu{
                 ILeftRightSelections.ResetHold();
                 break;
         }
-        if(Input.IsActionJustReleased("Charge N Launch" + id)) MenuChoose(Selection);
-        else if(Input.IsActionJustReleased("B" + id)) MenuBack();
+        if(Input.IsActionJustReleased($"{Controls.LAUNCH_ACTION}{id}")) MenuChoose(Selection);
+        else if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{id}")) MenuBack();
     }
     protected override void InputChecks(double delta){
         float fDelta = (float)delta;
@@ -73,8 +73,8 @@ public abstract partial class VerticalMenu : Menu{
                     break;
             }
             if(!Cursor.UsingCursor && neutralStickCount == Game.MAX_PLAYERS) ILeftRightSelections.ResetHold();
-            if(Input.IsActionJustReleased("Charge N Launch" + i)) MenuChoose(Selection);
-            else if(Input.IsActionJustReleased("B" + i)) MenuBack();
+            if(Input.IsActionJustReleased($"{Controls.LAUNCH_ACTION}{i}")) MenuChoose(Selection);
+            else if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{i}")) MenuBack();
         }
     }
 

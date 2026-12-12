@@ -21,7 +21,7 @@ public partial class CreditsMenu : VerticalMenu{
 		if(displayingSubCredits){
 			//Only check for back button
 			for(int i = 0; i < Game.MAX_PLAYERS; i++){
-				if(Input.IsActionJustReleased("B" + i)){
+				if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{i}")){
 					MenuBack();
 					return;
 				}

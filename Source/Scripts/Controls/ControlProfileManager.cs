@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public static class ControlProfileManager{
     public const string DEFAULT_PROFILE = "Default";
-    public static readonly string[] REMAP_ACTIONS = {"Charge N Launch", "Slam", "Item", "Show Stats"};
+    public static readonly string[] REMAP_ACTIONS = {Controls.LAUNCH_ACTION, Controls.SLAM_ACTION, Controls.ITEM_ACTION, Controls.INFO_ACTION};
     public static List<string> Profiles = new List<string>{DEFAULT_PROFILE};
 
     // AUTO-CREATE PROFILES
@@ -100,17 +100,17 @@ public static class ControlProfileManager{
     public static Godot.Collections.Array<InputEvent> GetHardcodedDefaults(string action){
         Godot.Collections.Array<InputEvent> events = new Godot.Collections.Array<InputEvent>();
         switch(action){
-            case "Charge N Launch":
+            case Controls.LAUNCH_ACTION:
                 InputEventJoypadButton aButton = new InputEventJoypadButton();
                 aButton.ButtonIndex = JoyButton.A; 
                 events.Add(aButton);
                 break;
-            case "Slam":
+            case Controls.SLAM_ACTION:
                 InputEventJoypadButton xButton = new InputEventJoypadButton();
                 xButton.ButtonIndex = JoyButton.X; 
                 events.Add(xButton);
                 break;
-            case "Item":
+            case Controls.ITEM_ACTION:
                 InputEventJoypadButton lbButton = new InputEventJoypadButton();
                 lbButton.ButtonIndex = JoyButton.LeftShoulder; 
                 events.Add(lbButton);
@@ -129,7 +129,7 @@ public static class ControlProfileManager{
                 rtMotion.AxisValue = 1.0f;
                 events.Add(rtMotion);
                 break;
-            case "Y":
+            case Controls.INFO_ACTION:
                 InputEventJoypadButton yButton = new InputEventJoypadButton();
                 yButton.ButtonIndex = JoyButton.Y; 
                 events.Add(yButton);

@@ -16,8 +16,8 @@ public abstract partial class Menu2D : Menu{
                 case InputDirection.Left: SetControllerUsage(true); MenuLeft(); joystickTimer = 0; break;
             }
         }
-        if(Input.IsActionJustReleased("Charge N Launch" + id)) MenuChoose(Selection);
-        else if(Input.IsActionJustReleased("B" + id)) MenuBack();
+        if(Input.IsActionJustReleased($"{Controls.LAUNCH_ACTION}{id}")) MenuChoose(Selection);
+        else if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{id}")) MenuBack();
     }
 
     protected override void InputChecks(double delta){
@@ -34,8 +34,8 @@ public abstract partial class Menu2D : Menu{
                     case InputDirection.Left: SetControllerUsage(true); MenuLeft(); joystickTimer = 0; break;
                 }
             }
-            if(Input.IsActionJustReleased("Charge N Launch" + i)) MenuChoose(Selection);
-            else if(Input.IsActionJustReleased("B" + i)) MenuBack();
+            if(Input.IsActionJustReleased($"{Controls.LAUNCH_ACTION}{i}")) MenuChoose(Selection);
+            else if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{i}")) MenuBack();
         }
     }
 

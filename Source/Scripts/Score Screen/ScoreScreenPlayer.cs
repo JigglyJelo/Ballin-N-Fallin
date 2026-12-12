@@ -54,12 +54,12 @@ public partial class ScoreScreenPlayer : RigidBody2D{
 		if(inputId != (int)PlayerData.PlayerInputDevice.Mouse && inputId != (int)PlayerData.PlayerInputDevice.None){
             inputVector = Input.GetVector("Aim Left" + inputId,"Aim Right" + inputId,"Aim Up" + inputId,"Aim Down" + inputId);
             if(inputVector.IsZeroApprox()) inputVector = Input.GetVector("DPad Left" + inputId,"DPad Right" + inputId,"DPad Up" + inputId,"DPad Down" + inputId);
-			if(Input.IsActionJustPressed("Slam" + inputId) && canSlam){
+			if(Input.IsActionJustPressed("SlamAction" + inputId) && canSlam){
 				slam();
 			}
         }else if(inputId == (int)PlayerData.PlayerInputDevice.Mouse){
             inputVector = Input.GetVector("Left Keyboard", "Right Keyboard", "Up Keyboard", "Down Keyboard");
-			if(Input.IsActionJustPressed("Slam Mouse") && canSlam){
+			if(Input.IsActionJustPressed("SlamAction Mouse") && canSlam){
 				slam();
 			}
         }

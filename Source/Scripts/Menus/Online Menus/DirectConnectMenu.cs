@@ -27,9 +27,9 @@ public partial class DirectConnectMenu : VerticalMenu{
 
 	public override void _Process(double delta){
 		for(byte i = 0; i < Game.MAX_PLAYERS; i++){
-			if(Input.IsActionJustReleased("Charge N Launch" + i)) Online.InputId = (PlayerData.PlayerInputDevice)i;
+			if(Input.IsActionJustReleased($"{Controls.LAUNCH_ACTION}{i}")) Online.InputId = (PlayerData.PlayerInputDevice)i;
 		}
-		if(Input.IsActionJustReleased("Charge N Launch Mouse") && Game.UsingMouse()){
+		if(Input.IsActionJustReleased("LaunchAction Mouse") && Game.UsingMouse()){
 			Online.InputId = PlayerData.PlayerInputDevice.Mouse;
 		}
 		InputChecks(delta);

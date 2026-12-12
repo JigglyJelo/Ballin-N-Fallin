@@ -21,9 +21,9 @@ public partial class SelectionArrows : Node2D{
 			if(currentSelection.HasMeta("setting")){
 				UpdatePosition(currentSelection);
 				HoveredArrow coloredArrow = IsMouseOverPolygon();
-				if(Input.IsActionJustPressed("Charge N Launch Mouse") || Input.IsActionJustReleased("Charge N Launch Mouse")){
+				if(Input.IsActionJustPressed("LaunchAction Mouse") || Input.IsActionJustReleased("LaunchAction Mouse")){
 					ILeftRightSelections.ResetHold();
-				}else if(Input.IsActionPressed("Charge N Launch Mouse") && Cursor.UsingCursor){
+				}else if(Input.IsActionPressed("LaunchAction Mouse") && Cursor.UsingCursor){
 					if(ILeftRightSelections.HoldCheck()){
 						switch(coloredArrow){
 							case HoveredArrow.Left: selectionInterface.MenuLeft(); break;

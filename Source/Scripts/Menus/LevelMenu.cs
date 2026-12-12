@@ -70,7 +70,7 @@ public partial class LevelMenu : ScrollableMenu{
 	public override void _Process(double delta){
 		if(!Game.UsingMouse() && inputId < (int)PlayerData.PlayerInputDevice.Mouse){
 			InputChecks(delta,inputId);
-			if(Input.IsActionJustReleased("Y" + inputId)){
+			if(Input.IsActionJustReleased($"{Controls.INFO_ACTION}{inputId}")){
 				Selection = new Random().Next(1,optionNames.Count + 1);
 				UpdateSelectionVisual();
 			}	
