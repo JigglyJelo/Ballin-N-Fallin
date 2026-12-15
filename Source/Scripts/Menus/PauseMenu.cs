@@ -119,7 +119,7 @@ public partial class PauseMenu : VerticalMenu{
 						//Click button
 						if(Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION)){
 							Online.BanPlayer(playerTexts[i].UUID);
-						}else if(Input.IsActionJustReleased("SlamAction Mouse")){
+						}else if(Input.IsActionJustReleased(Controls.MK_SECONDARY_ACTION)){
 							Online.KickPlayer(playerTexts[i].UUID);
 						}
 					}else{

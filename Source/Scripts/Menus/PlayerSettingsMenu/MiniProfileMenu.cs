@@ -82,7 +82,7 @@ public partial class MiniProfileMenu : ScrollableMenu{
 		
 		InputChecks(delta, InputId); 
 
-		if(Input.IsActionJustReleased("SlamAction" + InputId)){
+		if(Input.IsActionJustReleased(Controls.SLAM_ACTION + InputId)){
 			if(Selection > 1){ 
 				string selectedProfile = ControlProfileManager.Profiles[Selection - 2];
 				if(selectedProfile != ControlProfileManager.DEFAULT_PROFILE){

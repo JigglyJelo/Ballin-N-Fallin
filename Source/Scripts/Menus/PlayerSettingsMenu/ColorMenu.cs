@@ -84,7 +84,7 @@ public partial class ColorMenu : Menu2D{
 					}
 				}
 			}
-			if(Input.IsActionJustReleased("SlamAction Mouse")) MenuBack();
+			if(Input.IsActionJustReleased(Controls.MK_SECONDARY_ACTION)) MenuBack();
 		}
 	}
 

@@ -18,7 +18,9 @@ public static class Controls{
     public static readonly StringName MK_SLAM_ACTION = SLAM_ACTION + MOUSE_SUFFIX;
     public static readonly StringName MK_ITEM_ACTION = ITEM_ACTION + MOUSE_SUFFIX;
     public static readonly StringName MK_INFO_ACTION = INFO_ACTION + MOUSE_SUFFIX;
+    public static readonly StringName MK_PAUSE_ACTION = "Pause" + KEYBOARD_SUFFIX;
     //Menu Actions (Mouse & Keyboard)
     public static readonly StringName MK_START_ACTION = START_ACTION + KEYBOARD_SUFFIX;
-    public static readonly StringName MK_CONFIRM_ACTION = CONFIRM_ACTION + MOUSE_SUFFIX;
+    public static readonly StringName MK_CONFIRM_ACTION = CONFIRM_ACTION + MOUSE_SUFFIX; //Left click
+    public static readonly StringName MK_SECONDARY_ACTION = "SecondaryAction" + MOUSE_SUFFIX; //Right click
 }

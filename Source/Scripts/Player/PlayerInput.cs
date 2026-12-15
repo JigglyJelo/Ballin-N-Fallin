@@ -58,14 +58,14 @@ public partial class PlayerInput{
 			player.InputVector = player.RawInputVector;
 		}
 		
-		if(Input.IsActionPressed("LaunchAction Mouse") && player.LaunchPower < PlayerPhysics.MAX_LAUNCH_POWER && player.CanLaunch){
+		if(Input.IsActionPressed(Controls.MK_LAUNCH_ACTION) && player.LaunchPower < PlayerPhysics.MAX_LAUNCH_POWER && player.CanLaunch){
 			player.LaunchPower += delta * ((PlayerPhysics.MAX_LAUNCH_POWER/PlayerPhysics.MAX_LAUNCH_TIME) * player.GetChargeSpeedMultiplier());
 		}
-		if(Input.IsActionJustReleased("LaunchAction Mouse")) player.Launch();
-		if(Input.IsActionJustPressed("SlamAction Mouse")) player.Slam();
-		if(Input.IsActionPressed("Y Mouse")) player.Visuals.Rpc(nameof(player.Visuals.ShowPlayerText));
-		if(player.Inventory.Item != null && Input.IsActionJustReleased("ItemAction Mouse") && !player.Visuals.ItemRouletteAnimation.Visible) player.Inventory.ItemButtonPressed();
-		if(Input.IsActionPressed("Pause Keyboard")){
+		if(Input.IsActionJustReleased(Controls.MK_LAUNCH_ACTION)) player.Launch();
+		if(Input.IsActionJustPressed(Controls.MK_SLAM_ACTION)) player.Slam();
+		if(Input.IsActionPressed(Controls.MK_INFO_ACTION)) player.Visuals.Rpc(nameof(player.Visuals.ShowPlayerText));
+		if(player.Inventory.Item != null && Input.IsActionJustReleased(Controls.MK_ITEM_ACTION) && !player.Visuals.ItemRouletteAnimation.Visible) player.Inventory.ItemButtonPressed();
+		if(Input.IsActionPressed(Controls.MK_PAUSE_ACTION)){
 			PauseMenu.Pauser = player.Id;
 			Mode.ModeNode.AddChild(GD.Load<PackedScene>("res://Source/Scenes/Menus/PauseMenu.tscn").Instantiate());
 		}

@@ -40,7 +40,7 @@ public partial class PlayerMenu : Node2D{
 					MenuScene.LoadMenu("VsMenu");
 				}
 			}
-		}else if(Game.TotalPlayers == 1 && Game.UsingMouse() && Input.IsActionJustReleased("StartAction Keyboard")){
+		}else if(Game.TotalPlayers == 1 && Game.UsingMouse() && Input.IsActionJustReleased(Controls.MK_START_ACTION)){
 			MenuStart();
 		}
 

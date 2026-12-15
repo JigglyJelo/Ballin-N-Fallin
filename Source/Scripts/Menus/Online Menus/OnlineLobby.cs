@@ -99,7 +99,7 @@ public partial class OnlineLobby : Node{
                             GD.Print("Banned " + Game.PlayerDatas[i].Username);
                             Online.BanPlayer(banUUID);
                             Rpc(nameof(UpdatePlayerTexts));
-                        }else if(Input.IsActionJustReleased("SlamAction Mouse")){
+                        }else if(Input.IsActionJustReleased(Controls.MK_SECONDARY_ACTION)){
                             int kickUUID = Game.PlayerDatas[i].UUID;
                             GD.Print("Kicked " + Game.PlayerDatas[i].Username);
                             Online.KickPlayer(kickUUID);
