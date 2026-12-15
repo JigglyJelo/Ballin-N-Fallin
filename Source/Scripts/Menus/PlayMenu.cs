@@ -29,14 +29,14 @@ public partial class PlayMenu : RectangularMenu{
 		SFX.Play("Confirm");
 		switch(choice){
 			case 1:
-				if(Input.IsActionJustReleased("LaunchAction Mouse")){
+				if(Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION)){
 					LoadMouseMenu("PlayerMenu");
 				}else{
 					MenuScene.LoadMenu("PlayerMenu");
 				}
 				break;
 			case 2:
-				if(Input.IsActionJustReleased("LaunchAction Mouse")){
+				if(Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION)){
 					LoadMouseMenu("Online/OnlineMenu");
 				}else{
 					MenuScene.LoadMenu("Online/OnlineMenu");

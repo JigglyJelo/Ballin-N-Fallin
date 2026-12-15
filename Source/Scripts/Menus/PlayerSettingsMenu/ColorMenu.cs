@@ -78,7 +78,7 @@ public partial class ColorMenu : Menu2D{
 							parent.SetPlayerColor(Game.Colors[colorButton.Name]);
 						}
 						
-						if(Input.IsActionJustReleased("LaunchAction Mouse") && firstClickTimer > FIRST_CLICK_TIMEOUT){
+						if(Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION) && firstClickTimer > FIRST_CLICK_TIMEOUT){
 							MenuChoose(0); 
 						}
 					}

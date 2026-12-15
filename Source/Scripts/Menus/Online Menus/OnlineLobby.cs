@@ -94,7 +94,7 @@ public partial class OnlineLobby : Node{
                     banButton.Visible = true;
                     if(globalMousePosition.X > banButton.GlobalPosition.X && globalMousePosition.X < banButton.GlobalPosition.X + 128){
                         banButton.SelfModulate = new Color(0.8f,0,0);
-                        if(Input.IsActionJustReleased("LaunchAction Mouse")){
+                        if(Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION)){
                             int banUUID = Game.PlayerDatas[i].UUID;
                             GD.Print("Banned " + Game.PlayerDatas[i].Username);
                             Online.BanPlayer(banUUID);

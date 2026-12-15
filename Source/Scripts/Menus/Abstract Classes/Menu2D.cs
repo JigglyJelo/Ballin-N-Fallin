@@ -16,7 +16,7 @@ public abstract partial class Menu2D : Menu{
                 case InputDirection.Left: SetControllerUsage(true); MenuLeft(); joystickTimer = 0; break;
             }
         }
-        if(Input.IsActionJustReleased($"{Controls.LAUNCH_ACTION}{id}")) MenuChoose(Selection);
+        if(Input.IsActionJustReleased($"{Controls.CONFIRM_ACTION}{id}")) MenuChoose(Selection);
         else if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{id}")) MenuBack();
     }
 
@@ -34,7 +34,7 @@ public abstract partial class Menu2D : Menu{
                     case InputDirection.Left: SetControllerUsage(true); MenuLeft(); joystickTimer = 0; break;
                 }
             }
-            if(Input.IsActionJustReleased($"{Controls.LAUNCH_ACTION}{i}")) MenuChoose(Selection);
+            if(Input.IsActionJustReleased($"{Controls.CONFIRM_ACTION}{i}")) MenuChoose(Selection);
             else if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{i}")) MenuBack();
         }
     }

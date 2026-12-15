@@ -30,18 +30,18 @@ public abstract partial class Menu : Control{
     }
     protected void MouseInputs(float fDelta){
         mouseTimer += fDelta;
-        bool mouseActivated = Input.GetLastMouseVelocity() != Vector2.Zero || Input.IsActionJustPressed("LaunchAction Mouse") || Input.IsActionJustReleased("LaunchAction Mouse");
+        bool mouseActivated = Input.GetLastMouseVelocity() != Vector2.Zero || Input.IsActionJustPressed(Controls.MK_CONFIRM_ACTION) || Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION);
         if(mouseActivated && !Cursor.UsingCursor){
             SetControllerUsage(false);
         }
-        if((Input.IsActionJustReleased("LaunchAction Mouse") || (mouseTimer < TIMEOUT && mouseActivated) || mouseActivated) && Selections != null && Selections.Count > 0){
+        if((Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION) || (mouseTimer < TIMEOUT && mouseActivated) || mouseActivated) && Selections != null && Selections.Count > 0){
             for(int i = 0; i < Selections.Count; i++){
                 switch(Selections[i]){
                     case Label label when IsMouseOverLabel(label):
                     case Sprite2D sprite when IsMouseOverSprite(sprite):
                     case Polygon2D polygon when IsMouseOverPolygon(polygon):
                         if(mouseTimer >= TIMEOUT){
-                            if(Input.IsActionJustReleased("LaunchAction Mouse")) mouseClicked(i);
+                            if(Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION)) mouseClicked(i);
                             if(mouseActivated) SelectionHovered(i);
                         }else{
                             SelectionHovered(i);

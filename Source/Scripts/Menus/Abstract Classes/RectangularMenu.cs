@@ -19,7 +19,7 @@ public abstract partial class RectangularMenu : Menu{
 				case InputDirection.Left: MenuLeft(); break;
 			}
 		}
-		if(Input.IsActionJustReleased($"{Controls.LAUNCH_ACTION}{id}")) MenuChoose(Selection);
+		if(Input.IsActionJustReleased($"{Controls.CONFIRM_ACTION}{id}")) MenuChoose(Selection);
 		else if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{id}")) MenuBack();
 	}
 
@@ -36,7 +36,7 @@ public abstract partial class RectangularMenu : Menu{
 					case InputDirection.Right: MenuRight(); break;
 					case InputDirection.Left: MenuLeft(); break;
 				}
-				if(Input.IsActionJustReleased($"{Controls.LAUNCH_ACTION}{i}")) MenuChoose(Selection);
+				if(Input.IsActionJustReleased($"{Controls.CONFIRM_ACTION}{i}")) MenuChoose(Selection);
 				else if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{i}")) MenuBack();
 			}
 		}else{

@@ -51,7 +51,7 @@ public partial class PlayerMenu : Node2D{
 		if(xDist < xSize && yDist < ySize && PlayerSettingsMenu.ReadyPlayers == 1){
 			Cursor.CursorThisFrame = Input.CursorShape.PointingHand;
 			topText.SelfModulate = new Color(0,1,0);
-			if(Game.UsingMouse() && Input.IsActionJustReleased("LaunchAction Mouse")){
+			if(Game.UsingMouse() && Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION)){
 				MenuStart();
 			}
 		}else{
@@ -62,7 +62,7 @@ public partial class PlayerMenu : Node2D{
 			Cursor.CursorThisFrame = Input.CursorShape.PointingHand;
 			backButtonText.SelfModulate = new Color(0,1,0);
 			backPolygon.Color = backButtonText.SelfModulate;
-			if(Game.UsingMouse() && Input.IsActionJustReleased("LaunchAction Mouse")){
+			if(Game.UsingMouse() && Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION)){
 				MenuBack();
 			}
 		}else{
@@ -85,7 +85,7 @@ public partial class PlayerMenu : Node2D{
 			else topText.Text = "Ready: Press Start!";
 		}
 		//Join Mouse
-		if(Game.TotalPlayers == 0 && Input.IsActionJustPressed("LaunchAction Mouse")){
+		if(Game.TotalPlayers == 0 && Input.IsActionJustPressed(Controls.MK_CONFIRM_ACTION)){
 			SFX.Play("PlayerEnter");
 			Game.TotalPlayers++;
 			PlayerSettingsMenu newMenu = PLAYER_SETTINGS_MENU_SCENE.Instantiate<PlayerSettingsMenu>();
@@ -98,7 +98,7 @@ public partial class PlayerMenu : Node2D{
 		}
 		//Join Controllers
 		for(int i = 0; i < Game.MAX_PLAYERS; i++){
-			if(Input.IsActionJustReleased(Controls.LAUNCH_ACTION + i) && !Game.PlayerDatas.Any(player => (int)player.InputDevice == i)){
+			if(Input.IsActionJustReleased(Controls.CONFIRM_ACTION + i) && !Game.PlayerDatas.Any(player => (int)player.InputDevice == i)){
 				SFX.Play("PlayerEnter");
 				Game.TotalPlayers++;
 				//Game.InputIds.Add((byte)i);

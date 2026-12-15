@@ -7,7 +7,7 @@ public static class Controls{
     public const string INFO_ACTION = "InfoAction";
     //Menu Actions (Controller)
     public const string START_ACTION = "StartAction";
-    public const string CONFIRM_ACTION = "ConfirmAction"; //Not yet implemented
+    public const string CONFIRM_ACTION = "ConfirmAction";
     public const string BACK_ACTION = "BackAction";
 
     //Mouse & Keyboard Suffixes
@@ -20,5 +20,5 @@ public static class Controls{
     public static readonly StringName MK_INFO_ACTION = INFO_ACTION + MOUSE_SUFFIX;
     //Menu Actions (Mouse & Keyboard)
     public static readonly StringName MK_START_ACTION = START_ACTION + KEYBOARD_SUFFIX;
-    public static readonly StringName MK_CONFIRM_ACTION = CONFIRM_ACTION + MOUSE_SUFFIX; //Not yet implemented
+    public static readonly StringName MK_CONFIRM_ACTION = CONFIRM_ACTION + MOUSE_SUFFIX;
 }

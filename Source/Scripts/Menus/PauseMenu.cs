@@ -117,7 +117,7 @@ public partial class PauseMenu : VerticalMenu{
 					if(globalMousePosition.X > banButton.GlobalPosition.X && globalMousePosition.X < banButton.GlobalPosition.X + 128){
 						banButton.SelfModulate = new Color(0.8f,0,0);
 						//Click button
-						if(Input.IsActionJustReleased("LaunchAction Mouse")){
+						if(Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION)){
 							Online.BanPlayer(playerTexts[i].UUID);
 						}else if(Input.IsActionJustReleased("SlamAction Mouse")){
 							Online.KickPlayer(playerTexts[i].UUID);

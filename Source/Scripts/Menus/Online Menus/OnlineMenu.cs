@@ -22,9 +22,9 @@ public partial class OnlineMenu : Menu2D{
 
 	public override void _Process(double delta){
 		for(int i = 0; i < Game.MAX_PLAYERS; i++){
-			if(Input.IsActionJustReleased($"{Controls.LAUNCH_ACTION}{i}")) Online.InputId = (PlayerData.PlayerInputDevice)i;
+			if(Input.IsActionJustReleased($"{Controls.CONFIRM_ACTION}{i}")) Online.InputId = (PlayerData.PlayerInputDevice)i;
 		}
-		if(Game.UsingMouse() && Online.InputId == PlayerData.PlayerInputDevice.None && Input.IsActionJustReleased("LaunchAction Mouse")){
+		if(Game.UsingMouse() && Online.InputId == PlayerData.PlayerInputDevice.None && Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION)){
 			if(Game.MouseMode == Game.MouseModeEnum.Off) Game.MouseMode = Game.MouseModeEnum.Cursor;
 			Online.InputId = PlayerData.PlayerInputDevice.Mouse;
 		}

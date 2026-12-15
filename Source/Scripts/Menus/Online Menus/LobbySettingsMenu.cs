@@ -40,7 +40,7 @@ public partial class LobbySettingsMenu : VerticalMenu, ILeftRightSelections{
 						InputChecks(delta,inputId);
 						if(!InColorMenu){
 							if(Game.UsingMouse() || inputId == (int)PlayerData.PlayerInputDevice.Mouse){
-								if(Input.IsActionJustReleased("LaunchAction Mouse") && IsMouseOverLabel(colorText)) createColorMenu();
+								if(Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION) && IsMouseOverLabel(colorText)) createColorMenu();
 							}else{
 								if(Input.IsActionJustReleased($"{Controls.INFO_ACTION}{inputId}")) createColorMenu();
 							}
@@ -49,7 +49,7 @@ public partial class LobbySettingsMenu : VerticalMenu, ILeftRightSelections{
 				}
 			}else if(OnlineLobby.Lobby.LobbyShown){
 				if(Game.UsingMouse()){
-					if(Input.IsActionJustReleased("LaunchAction Mouse") && IsMouseOverLabel(colorText) && colorChangeTimer >= 1) createColorMenu();
+					if(Input.IsActionJustReleased(Controls.MK_CONFIRM_ACTION) && IsMouseOverLabel(colorText) && colorChangeTimer >= 1) createColorMenu();
 				}else{
 					for(int i = 0; i < Game.MAX_PLAYERS; i++){
 						if(Input.IsActionJustReleased($"{Controls.BACK_ACTION}{i}")) MenuBack();
