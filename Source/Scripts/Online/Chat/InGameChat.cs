@@ -9,9 +9,9 @@ public partial class InGameChat : VBoxContainer{
 	private ScrollContainer scrollContainer;
 	private VBoxContainer messageList;
 	private LineEdit textEntry;
-	private readonly static PackedScene IN_GAME_CHAT_SCENE = GD.Load<PackedScene>("res://Source/Scenes/OnlineChat.tscn");
-	private readonly static PackedScene LOBBY_CHAT_MESSAGE_SCENE = GD.Load<PackedScene>("res://Source/Scenes/LobbyChatMessage.tscn");
-	private readonly static PackedScene IN_GAME_CHAT_MESSAGE_SCENE = GD.Load<PackedScene>("res://Source/Scenes/ChatMessage.tscn");
+	private readonly static PackedScene IN_GAME_CHAT_SCENE = GD.Load<PackedScene>("res://Source/Scenes/Chat/OnlineChat.tscn");
+	private readonly static PackedScene LOBBY_CHAT_MESSAGE_SCENE = GD.Load<PackedScene>("res://Source/Scenes/Chat/LobbyChatMessage.tscn");
+	private readonly static PackedScene IN_GAME_CHAT_MESSAGE_SCENE = GD.Load<PackedScene>("res://Source/Scenes/Chat/ChatMessage.tscn");
 	
 	private const float MESSAGE_LIFETIME = 10;
 	private const float FADE_TIME = 1;
@@ -35,23 +35,23 @@ public partial class InGameChat : VBoxContainer{
 
 		List<Label> activeLabels = new List<Label>(messageTimers.Keys);
 
-		foreach(Label lbl in activeLabels){
-			if(!IsInstanceValid(lbl)){
-				messageTimers.Remove(lbl);
+		foreach(Label label in activeLabels){
+			if(!IsInstanceValid(label)){
+				messageTimers.Remove(label);
 				continue;
 			}
 
-			messageTimers[lbl] -= (float)delta;
+			messageTimers[label] -= (float)delta;
 
-			if(messageTimers[lbl] <= FADE_TIME){
-				Color mod = lbl.Modulate;
-				mod.A = Mathf.Clamp(messageTimers[lbl] / FADE_TIME, 0f, 1f);
-				lbl.Modulate = mod;
+			if(messageTimers[label] <= FADE_TIME){
+				Color mod = label.Modulate;
+				mod.A = Mathf.Clamp(messageTimers[label] / FADE_TIME, 0f, 1f);
+				label.Modulate = mod;
 			}
 
-			if(messageTimers[lbl] <= 0f){
-				lbl.QueueFree();
-				messageTimers.Remove(lbl);
+			if(messageTimers[label] <= 0f){
+				label.QueueFree();
+				messageTimers.Remove(label);
 			}
 		}
 	}
